@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Doctors</title>
+    <link rel="stylesheet" th:href="@{/css/doctor_list.css}" />
+</head>
+<body>
+    <h2>Doctors</h2>
+    <a href="/doctors/new" class="btn">Add New Doctor</a>
+    <table>
+        <thead>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="doc : ${doctors}">
+            <td>
+                <img th:src="@{'/uploads/images/doctors/' + ${doc.imageName}}"
+                     alt="Doctor Image"
+                     style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;" />
+            </td>
+            <td th:text="${doc.name}"></td>
+            <td th:text="${doc.specialization}"></td>
+            <td th:text="${doc.availableFrom}"></td>
+            <td th:text="${doc.availableTo}"></td>
+            <td>
+                <a th:href="@{'/doctors/edit/' + ${doc.id}}" class="btn">Edit</a> |
+                <a th:href="@{'/doctors/delete/' + ${doc.id}}" class="btn" onclick="return confirm('Delete this doctor?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <a href="/" class="link">← Back to Home</a>
+</body>
+</html>

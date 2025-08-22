@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/book.css}" />
+</head>
+<body>
+    <h2>Book with <span th:text="${doctor.name}"></span></h2>
+    <form th:action="@{/submit(doctorId=${doctor.id})}" method="post" th:object="${appointment}">
+        <input type="text" th:field="*{patientName}" placeholder="Name" required><br>
+        <input type="text" th:field="*{mobile}" placeholder="Mobile" required><br>
+        <input type="time" th:field="*{slot}" required 
+       pattern="^(?:[01]\d|2[0-3]):[0-5]\d$" step="60"><br>
+
+        <button type="submit">Submit</button>
+    </form>
+    <a href="/" class="link">← Home</a>
+</body>
+</html>

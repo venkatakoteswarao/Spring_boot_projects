@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+</head>
+<body>
+    <h2>All Appointments</h2>
+
+    <!-- ✅ Add Manage Doctors Button -->
+    <div style="margin-bottom: 20px;">
+        <a href="/doctors" class="btn">➕ Manage Doctors</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>Patient</th><th>Mobile</th><th>Doctor</th><th>Slot</th><th>Queue</th>
+        </tr>
+        <tr th:each="a : ${appointments}">
+            <td th:text="${a.patientName}"></td>
+            <td th:text="${a.mobile}"></td>
+            <td th:text="${a.doctor.name}"></td>
+            <td th:text="${a.slot}"></td>
+            <td th:text="${a.queueNumber}"></td>
+        </tr>
+    </table>
+
+    <a href="/" class="link">← Home</a>
+</body>
+</html>

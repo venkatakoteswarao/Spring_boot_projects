@@ -1,0 +1,103 @@
+/* Reset defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #e0f7fa);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* Form container */
+form {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    font-size: 26px;
+    color: #2c3e50;
+    margin-bottom: 25px;
+
+    /* Align with form */
+    max-width: 500px;     
+    margin-left: auto;
+    margin-right: auto;
+    background: white;        /* match form card */
+    padding: 20px 40px;       /* same horizontal padding as form */
+    border-radius: 12px 12px 0 0; /* top corners rounded to blend with form */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1); /* same shadow */
+}
+
+
+
+/* Form inputs */
+form input[type="text"],
+form input[type="time"],
+form input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+/* Labels */
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Submit button */
+button.btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button.btn:hover {
+    background-color: #2c80b4;
+}
+
+/* Back link */
+.link {
+    display: block;
+    margin: 20px auto 0 auto;   /* centers horizontally with spacing from form */
+    text-align: center;
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+    padding: 10px 16px;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    width: fit-content;         /* makes link shrink to text width */
+    transition: all 0.3s ease;
+}
+
+.link:hover {
+    background-color: #3498db;
+    color: white;
+}
+
