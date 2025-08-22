@@ -1,5 +1,5 @@
-# Stage 1: Build the application using Maven
-FROM maven:3.9.6-eclipse-temurin-17 as builder
+# Stage 1: Build the application using Maven + JDK 21
+FROM maven:3.9.6-eclipse-temurin-21 as builder
 
 WORKDIR /app
 
@@ -8,8 +8,8 @@ COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-# Stage 2: Run the JAR using a lightweight image
-FROM openjdk:17-jdk-slim
+# Stage 2: Run the JAR using JDK 21
+FROM openjdk:21-jdk-slim
 
 WORKDIR /app
 
